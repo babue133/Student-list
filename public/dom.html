@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f4f6f9;
+}
+
+.container {
+  text-align: center;
+  padding: 30px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.buttons {
+  margin-bottom: 20px;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 14px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.done {
+  color: green;
+  font-weight: bold;
+}
+
+.ongoing {
+  color: orange;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Student Dashboard</h1>
+
+  <div class="buttons">
+    <button onclick="updateRavi()">Update Ravi</button>
+    <button onclick="addDeepak()">Add Deepak</button>
+    <button onclick="deleteMeena()">Delete Meena</button>
+
+    <button onclick="ageGreater()">Age > 21</button>
+    <button onclick="ageLess()">Age < 22</button>
+    <button onclick="mernPython()">MERN / Python</button>
+    <button onclick="andCondition()">Age>20 & MERN</button>
+    <button onclick="orCondition()">Java / Python</button>
+    <button onclick="statusExists()">Status Exists</button>
+
+    <button onclick="reset()">Reset</button>
+  </div>
+
+  <div class="card-container" id="cards"></div>
+</div>
+
+<script>
+let students = [
+  { name: "Ravi", age: 22, course: "MERN Stack", status: "Ongoing" },
+  { name: "Meena", age: 20, course: "Python", status: "Ongoing" },
+  { name: "Manoj", age: 19, course: "Python", status: "Ongoing" },
+  { name: "Diva", age: 20, course: "MERN Stack", status: "Ongoing" },
+  { name: "Arun", age: 23, course: "Java", status: "Completed" }
+];
+
+let filtered = [...students];
+
+// Render Cards
+function display(data) {
+  const container = document.getElementById("cards");
+  container.innerHTML = "";
+
+  data.forEach(s => {
+    container.innerHTML += `
+      <div class="card">
+        <h2>${s.name}</h2>
+        <p>Age: ${s.age}</p>
+        <p>Course: ${s.course}</p>
+        <p class="${s.status === "Completed" ? "done" : "ongoing"}">
+          ${s.status}
+        </p>
+      </div>
+    `;
+  });
+}
+
+// 2 Update Ravi
+function updateRavi() {
+  students = students.map(s =>
+    s.name === "Ravi" ? { ...s, status: "Completed" } : s
+  );
+  filtered = students;
+  display(filtered);
+}
+
+// 3 Insert Deepak
+function addDeepak() {
+  students.push({
+    name: "Deepak",
+    age: 24,
+    course: "MERN Stack",
+    status: "Ongoing"
+  });
+  filtered = students;
+  display(filtered);
+}
+
+// 4 Delete Meena
+function deleteMeena() {
+  students = students.filter(s => s.name !== "Meena");
+  filtered = students;
+  display(filtered);
+}
+
+// 5 Age > 21
+function ageGreater() {
+  filtered = students.filter(s => s.age > 21);
+  display(filtered);
+}
+
+// 6 Age < 22
+function ageLess() {
+  filtered = students.filter(s => s.age < 22);
+  display(filtered);
+}
+
+// 7 MERN or Python
+function mernPython() {
+  filtered = students.filter(s =>
+    ["MERN Stack", "Python"].includes(s.course)
+  );
+  display(filtered);
+}
+
+// 8 Age > 20 AND MERN
+function andCondition() {
+  filtered = students.filter(s =>
+    s.age > 20 && s.course === "MERN Stack"
+  );
+  display(filtered);
+}
+
+// 9 Java OR Python
+function orCondition() {
+  filtered = students.filter(s =>
+    s.course === "Java" || s.course === "Python"
+  );
+  display(filtered);
+}
+
+// 10 Status exists
+function statusExists() {
+  filtered = students.filter(s => s.status);
+  display(filtered);
+}
+
+// Reset
+function reset() {
+  filtered = students;
+  display(filtered);
+}
+
+// Initial load
+display(filtered);
+</script>
+
+</body>
+</html>
